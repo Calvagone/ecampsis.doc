@@ -1,0 +1,47 @@
+# Forest plots
+
+The **Forest plots** tab compares a summary endpoint across simulated covariate-defined populations. It uses an existing arm, post-processing table, and analysis as the reference, and then runs replicate simulations for the forest plot items that you define.
+Note, normally Forest plots make only sense if you have imported a variance-covariance matrix with your model, from which the parameter uncertainty is then sampled when creating the trial replicates. This will allow the visual judgment if a a certain covariate value (or combinations) differ significantly from the reference subject (i.e. 90% confidence interval excludes the reference).
+
+## Arm and analysis reference
+
+The **Arm & Analysis reference** card defines the source of the forest plot endpoint:
+
+- **Select arm**: selects the treatment arm whose treatment and observations are reused.
+- **Select table**: selects a post-processing table.
+- **Select analysis**: selects an analysis from the chosen table.
+
+Treatment and observations from the selected arm and analysis are reused. Covariates are not taken from the reference and must instead be specified in the forest plot items.
+
+## Forest plot items
+
+A forest plot item represents one covariate-defined population. Click **Add Item** to open the **Add Forest Plot Item** editor. Existing items can be selected to open **Edit Forest Plot Item**, where they can be changed or deleted.
+
+For each model covariate, choose either:
+
+- **Default value**: use the covariate default defined in the Model tab; or
+- **Specific value**: provide a value for the item, e.g. the upper or lower range of a covariate distribution
+
+Continuous covariates accept a numeric value. Categorical covariates use one of the categories defined for that covariate. At least one specific covariate value must be selected before an item can be saved.
+You can also define combinations of covariate values. The item button shows the selected values, for example `Weight=50 / Sex=Female`.
+
+![](pictures/add_forest_plot_item.png)
+
+A model must contain at least one covariate definition before forest plot items can be created. Define these covariates in the **Model** tab first.
+
+## Simulation setup
+
+The **Simulation setup** panel contains:
+
+- **Number of replicates**: the number of replicate simulations; it must be greater than 1.
+- **Number of cores**: the number of CPU cores used; it must be positive.
+- **Parallelise simulation**: enables parallel execution of replicate simulations.
+- **Run simulation**: starts the forest plot simulation.
+
+Before the simulation starts, e-Campsis validates the selected arm, table, analysis, forest plot items, and simulation settings. The reference analysis is removed from the simulation output because it is used as the comparison reference.
+
+## Reading the output
+
+The results are shown in the **Forest plots** panel. Each output can be browsed with the previous and next buttons; the footer indicates the current output, for example **Output 1 of 3**.
+
+When **Relative** is selected, values are divided by the reference baseline and the y-axis is labelled as relative to the baseline. The plot includes the reference and baseline information, and error bars represent the 95% confidence interval. Disable **Relative** to display the results on the original scale.

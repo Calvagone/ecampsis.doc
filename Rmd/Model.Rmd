@@ -9,6 +9,30 @@ By default, a simple PK model from the model library ([1cpt_fo](model-library.ht
 
 ![](pictures/model_tab_overview.png)
 
+## Model covariates
+
+The **Model covariates** section allows you to define covariates that are part of the model interface. These definitions are also used by features such as forest plots, where individual plot items can be generated for specific covariate values.
+
+Click **Add definition** to open the **Add covariate definition** dialog. Existing covariates are displayed as buttons; click one to open **Edit covariate definition**, where the definition can be changed or deleted.
+
+Each definition contains:
+
+- **Covariate type**: choose **Continuous** or **Categorical**.
+- **Variable name in model**: the name used by the model, such as `WT` or `SEX`.
+- **Default value**: the value used when no specific value is supplied.
+- **Label**: a short description of the covariate.
+- **Description**: an optional detailed description.
+
+For a continuous covariate, specify a **Unit**, such as `kg`:
+
+![](pictures/model_covariates_define_continuous.png)
+
+For a categorical covariate, specify **Categories** as comma-separated label-value pairs. Both `Label: Value` and `Label=Value` syntax are supported; for example, `Female: 0, Male: 1`:
+
+![](pictures/model_covariates_define_categorical.png)
+
+The category values must be numeric and category labels must not be empty. Covariate names must be provided before a definition can be saved. Definitions are sorted alphabetically in the Model tab.
+
 ## Model code section
 
 In the *Model code* section,  you can either write a model from scratch or import an existing model.

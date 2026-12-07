@@ -1,0 +1,38 @@
+# CTS interface
+
+The **CTS interface** is used to configure and run replicate clinical trial simulations. It reuses the model, dataset, active scenarios, plot configuration, and post-processing table definitions from the project.
+If available, population parameters (THETAS) will be sampled from the variance-covariance matrix, and hence the CTS represents simulation with uncertainty.
+
+## CTS setup
+
+The **CTS setup** panel contains the following controls:
+
+- **Number of replicates**: the number of replicate trials to simulate. The value must be greater than 1; the default is 10.
+- **Storage mode**: choose **Raw data** or **Aggregated data**.
+- **Number of cores**: the number of CPU cores used for the simulation. The value must be positive.
+- **Parallelize simulation**: enables parallel execution of replicate simulations when selected.
+- **Run CTS**: starts the replicate clinical trial simulation after validation.
+
+At least one scenario must be active. The simulation must also contain at least one CTS plot or table. When plots are configured, at least one statistic must be selected in **Select statistics**.
+
+## CTS plots
+
+The **Plots** panel uses the same plot configuration interface as the standard simulation tab. Click **More → Add** to add a plot, or use **More → Remove** to remove the last plot. The **Select statistics** control determines which summary statistics are generated for the CTS results.
+
+CTS results are returned for each replicate, scenario, arm, and time point. The selected statistics are reshaped into columns named from the output variable and statistic, which makes the results available to the plot interface.
+
+![](pictures/CTS_plot_with_error_bars.png)
+
+## CTS tables
+
+The **Tables** panel uses the NCA table definitions configured in the Post-processing tab. Click **More → Add** to add a table, or use **More → Remove** to remove the last table.
+
+After a successful CTS simulation, click **Refresh** in the table interface to update the table results. CTS tables are generated from the post-processing table definitions, excluding reference analyses and empty analyses.
+
+## Storage modes
+
+In **Raw data** mode, the replicate-level simulation results are stored first. e-Campsis then aggregates these results according to the selected statistics. This mode is useful when the underlying replicate data should be retained for subsequent aggregation.
+
+In **Aggregated data** mode, e-Campsis uses an existing aggregated result. If the selected statistics are changed, click **Run CTS** to update the aggregated results.
+
+When the simulation finishes successfully, e-Campsis displays a completion message. If the project contains CTS tables, the message also indicates that the tables should be refreshed.

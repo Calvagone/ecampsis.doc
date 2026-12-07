@@ -1,7 +1,8 @@
 about
-e-campsis-versions
+e-campsis-functionality
 application-interface
 model-tab
+model-covariates
 model-code-section
 writing-a-model-from-scratch
 importing-an-existing-model
@@ -25,6 +26,16 @@ scenarios-settings
 simulation-settings
 plot-settings
 overlay-external-data
+cts-interface
+cts-setup
+cts-plots
+cts-tables
+storage-modes
+forest-plots
+arm-and-analysis-reference
+forest-plot-items
+simulation-setup
+reading-the-output
 post-processing
 step-by-step-guide
 custom-metric

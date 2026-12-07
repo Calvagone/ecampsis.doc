@@ -11,7 +11,7 @@ e-Campsis is provided "as is" and "as available", without warranty of any kind, 
 
 # License agreement
 
-![](pictures/e-Campsis_EULA_v1.0.pdf){width="21cm" height="29cm"}
+![](pictures/e-Campsis_EULA_v1.1.pdf){width="21cm" height="29cm"}
 
 # Third-Party Components & Licenses
 

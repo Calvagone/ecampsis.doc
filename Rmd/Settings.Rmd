@@ -4,6 +4,12 @@ The **Settings** tab allows configuration of the R server used by the applicatio
 
 ![](pictures/settings.png)
 
+Depending on your processor and OS, the `x64` folder may not be present. Starting with R 4.4.0, R supports Windows on 64-bit ARM processors, where this folder is not used.
+If your R installation is in a custom location, enter the full path to `Rscript.exe` manually.
+
+Then click **Start R server** and **Test connection**. If the connection fails, check the path, close the application, and restart e-Campsis.
+
+
 # Info
 
 The **Info** tab provides details about the user license, application version, and available support resources. It displays license information such as the registered user, affiliation, plan type, and expiration date, with options to request a new license or copy the device’s serial number. The page also includes links to documentation and support channels for help or feedback. In addition, it reports the current application version, runtime environment, and key dependencies used by the software, helping users verify their installation and troubleshoot potential issues.
