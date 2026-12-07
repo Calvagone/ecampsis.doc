@@ -19,8 +19,8 @@ Each definition contains:
 
 - **Covariate type**: choose **Continuous** or **Categorical**.
 - **Variable name in model**: the name used by the model, such as `WT` or `SEX`.
-- **Default value**: the value used when no specific value is supplied.
-- **Label**: a short description of the covariate.
+- **Default value**: the reference value.
+- **Label**: a short label of the covariate which will be used in the forest plots.
 - **Description**: an optional detailed description.
 
 For a continuous covariate, specify a **Unit**, such as `kg`:
